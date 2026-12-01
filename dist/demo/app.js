@@ -202,7 +202,7 @@ $('baseline-next').onclick = async () => {
   answers[questionIndex] = $('answer-text').value.trim();
   if (!answers[questionIndex]) { toast('Please record or enter an answer first.'); return; }
   if (questionIndex < 2) { questionIndex++; showQuestion(); return; }
-  setBusy($('baseline-next'), true, 'Creating your reflection…');
+  setBusy($('baseline-next'), true, 'Preparing sample reflection…');
   try {
     const result = await post('baseline-reflection', {answers});
     $('baseline-reflection').value = result.reflection;
@@ -217,5 +217,5 @@ $('health-next').onclick = () => screen('record');
 $('record-answer').onclick = async () => { try { if(recorder) await stopRecording(); else await startRecording('baseline'); } catch(error){toast(error.message);} };
 $('record-session').onclick = async () => { try { if(recorder) await stopRecording(); else await startRecording('session'); } catch(error){toast(error.message);} };
 $('audio-file').onchange = async event => { const file = event.target.files[0]; if(file) { if(!file.name.toLowerCase().endsWith('.wav')) {toast('Please choose a WAV file.'); return;} await transcribeBlob(file,'session'); } };
-$('analyse').onclick = async () => { const transcript = $('session-transcript').value.trim(); if(transcript.length<25){toast('Please record a little more speech first.');return;} setBusy($('analyse'),true,'Analysing locally…'); try { const report = await post('analyse',{transcript,baseline:$('baseline-reflection').value.trim()}); renderReport(report); screen('report'); } catch(error){toast(error.message);} finally {setBusy($('analyse'),false);} };
+$('analyse').onclick = async () => { const transcript = $('session-transcript').value.trim(); if(transcript.length<25){toast('Please record a little more speech first.');return;} setBusy($('analyse'),true,'Preparing sample report…'); try { const report = await post('analyse',{transcript,baseline:$('baseline-reflection').value.trim()}); renderReport(report); screen('report'); } catch(error){toast(error.message);} finally {setBusy($('analyse'),false);} };
 $('start-over').onclick = () => { $('session-transcript').value=''; $('transcript-box').classList.add('hidden'); $('analyse').classList.add('hidden'); $('timer').textContent='00:00'; $('session-status').textContent='Ready when you are'; screen('record'); };

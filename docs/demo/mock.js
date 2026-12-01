@@ -9,11 +9,11 @@ let simulatedRecording = false;
 post = async (path, data) => {
   await new Promise(resolve => setTimeout(resolve, 450));
   if (path === 'baseline-reflection') {
-    return {reflection: `From what you have told me, you value ${data.answers[1].toLowerCase()} You describe yourself as ${data.answers[0].toLowerCase()} You would like to understand ${data.answers[2].toLowerCase()} Does that feel like a fair starting point?`};
+    return {reflection: `From what you have told me, you describe yourself this way: ‘${data.answers[0]}’ You also said: ‘${data.answers[1]}’ A situation you want to explore is: ‘${data.answers[2]}’ Does this capture your starting point?`};
   }
   if (path === 'analyse') {
     const transcript = data.transcript.trim();
-    const sentence = transcript.split(/[.!?]/).map(part => part.trim()).find(part => part.length > 24) || transcript.slice(0, 100);
+    const sentence = transcript.split(/[.!?]/).map(part => part.trim()).find(part => /I said|I can take/i.test(part)) || transcript.slice(0, 100);
     return {summary: 'Here is one moment from your entry to reflect on.', insights: [{
       id: 'sample-1',
       observation: 'You described a moment you wanted to understand better.',
