@@ -154,3 +154,13 @@ textarea { font: inherit; font-size: 14px; line-height: 1.5; }
 
 .upload { display: none; }
 .divider { display: none; }
+.overall-card { margin: 14px 0; padding: 20px; background: #fffaf2; border: 1px solid #e6e3d8; border-radius: 20px; }
+.overall-card h2 { font-family: Georgia, serif; font-weight: 400; font-size: 23px; margin: 12px 0; }
+.overall-card p, .overall-card blockquote { font-size: 13px; line-height: 1.55; color: #5e685c; margin: 12px 0 0; }
+.overall-card blockquote { padding: 12px; background: #f2f5ee; border-left: 3px solid #a9bca6; border-radius: 0 9px 9px 0; }
+.overall-card.muted { background: #f2f1ea; }
+.takeaway { margin: 20px 0; padding: 22px; border-radius: 20px; background: #dce6d8; }
+.takeaway p { font-family: Georgia, serif; font-size: 22px; line-height: 1.3; margin: 12px 0 0; }
+.overall-feedback { font-size: 13px; font-weight: 650; margin-top: 20px; }
+.overall-feedback .feedback-row button { border: 1px solid #b7c9b4; background: #fffaf2; border-radius: 99px; padding: 9px 12px; }
+.overall-feedback .feedback-row button.selected { background: #c8d4c4; }

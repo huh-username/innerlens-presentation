@@ -15,7 +15,7 @@
   <div class="device-island" aria-hidden="true"></div>
   <main class="app">
     <header class="topbar"><div class="brand"><span class="brand-mark">◌</span> InnerLens</div><span class="demo-pill">INTERACTIVE DEMO</span></header>
-    <div class="steps" aria-label="Progress"><span class="step active" data-step="welcome"></span><span class="step" data-step="baseline"></span><span class="step" data-step="reflection"></span><span class="step" data-step="health"></span><span class="step" data-step="record"></span><span class="step" data-step="report"></span></div>
+    <div class="steps" aria-label="Progress"><span class="step active" data-step="welcome"></span><span class="step" data-step="baseline"></span><span class="step" data-step="reflection"></span><span class="step" data-step="health"></span><span class="step" data-step="record"></span><span class="step" data-step="report"></span><span class="step" data-step="overall"></span></div>
 
     <section id="welcome" class="screen active">
       <div class="hero-orb"><div class="orb-inner">◌</div></div>
@@ -75,7 +75,22 @@
       <div id="insight-list"></div>
       <div id="sample-health-card" class="sample-health"><div class="health-heading"><span>♡ Sample Apple Health context</span><span class="badge">SIMULATED</span></div><div class="metrics"><div><small>Sleep</small><strong>7 h 20 min</strong></div><div><small>Heart rate</small><strong>78 bpm</strong></div></div><p>Illustrative values only. They were not read from Apple Health or used to generate these insights.</p></div>
       <div class="report-note">These are possibilities based on one recording, not a psychological assessment. Your corrections matter.</div>
+      <button class="primary" id="view-overall">See overall reflection <span>→</span></button>
       <button class="secondary full" id="start-over">Start another recording</button>
+    </section>
+
+    <section id="overall" class="screen">
+      <p class="eyebrow">06 / Overall reflection</p>
+      <h1>Step back. <em>See the whole.</em></h1>
+      <p class="lead">An illustrative view of this one entry and the starting point you shared.</p>
+      <div class="report-playback"><button class="playback-button" id="play-overall" type="button"><span class="play-icon">▶</span><span class="play-label">Play overview</span></button></div>
+      <div class="overall-card"><span class="question-number">YOUR ENTRY</span><p id="overall-summary"></p></div>
+      <div class="overall-card"><span class="question-number">A THEME TO EXPLORE</span><h2 id="overall-theme"></h2><blockquote id="overall-quote"></blockquote><p id="overall-trigger"></p></div>
+      <div class="overall-card"><span class="question-number">YOUR STARTING POINT</span><p id="overall-baseline"></p></div>
+      <div class="overall-card muted"><span class="question-number">WHAT IS UNCERTAIN</span><p>One entry cannot establish a pattern or explain why you responded this way. More context may change the picture.</p></div>
+      <div class="takeaway"><span class="question-number">A QUESTION TO TAKE AWAY</span><p id="overall-question"></p></div>
+      <div class="overall-feedback"><span>Does this reflection fit?</span><div class="feedback-row"><button type="button">Accurate</button><button type="button">Not accurate</button><button type="button">Unsure</button></div></div>
+      <button class="secondary full" id="overall-back">Back to observations</button>
     </section>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

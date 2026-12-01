@@ -25,7 +25,7 @@ function screen(id) {
   stopSpeech();
   currentScreen = id;
   document.querySelectorAll('.screen').forEach(el => el.classList.toggle('active', el.id === id));
-  const order = ['welcome', 'baseline', 'reflection', 'health', 'record', 'report'];
+  const order = ['welcome', 'baseline', 'reflection', 'health', 'record', 'report', 'overall'];
   const index = order.indexOf(id);
   document.querySelectorAll('.step').forEach((el, i) => {
     el.classList.toggle('active', i === index); el.classList.toggle('done', i < index);
@@ -36,7 +36,7 @@ function screen(id) {
 function resetSpeechButton(button) {
   if (!button) return;
   button.querySelector('.play-icon').textContent = '▶';
-  button.querySelector('.play-label').textContent = button.id === 'play-baseline' ? 'Play reflection' : 'Play report';
+  button.querySelector('.play-label').textContent = button.id === 'play-baseline' ? 'Play reflection' : button.id === 'play-overall' ? 'Play overview' : 'Play report';
   button.setAttribute('aria-label', button.querySelector('.play-label').textContent);
 }
 function stopSpeech() {

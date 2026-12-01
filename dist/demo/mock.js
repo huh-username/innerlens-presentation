@@ -70,3 +70,41 @@ playback = (button, content) => {
   stopSpeech();
   browserSpeech(button, content);
 };
+
+function overallSpeech() {
+  return [
+    $('overall-summary').textContent,
+    $('overall-theme').textContent,
+    $('overall-quote').textContent,
+    $('overall-trigger').textContent,
+    $('overall-baseline').textContent,
+    $('overall-question').textContent
+  ].join(' ');
+}
+
+function showOverall() {
+  const transcript = $('session-transcript').value.trim();
+  const quote = latestReport.insights[0].quote;
+  const baseline = answers[2] || 'You wanted to understand a situation in your conversations.';
+  $('overall-summary').textContent = 'You described a conversation and reflected on your response afterwards.';
+  $('overall-theme').textContent = 'Making space before responding';
+  $('overall-quote').textContent = `“${quote}”`;
+  $('overall-trigger').textContent = /asked|request|project/i.test(transcript)
+    ? 'A request from someone else may be a moment worth exploring. What did you notice before answering?'
+    : 'What was happening around this moment, and what did you need then?';
+  $('overall-baseline').textContent = `During onboarding, you said: “${baseline}” This entry gives you one moment to compare with that starting view.`;
+  $('overall-question').textContent = /agree|yes|take it on/i.test(transcript)
+    ? 'What would have helped you pause before answering?'
+    : 'What might you want to notice if a similar moment happens again?';
+  screen('overall');
+}
+
+$('view-overall').onclick = showOverall;
+$('overall-back').onclick = () => screen('report');
+$('play-overall').onclick = () => playback($('play-overall'), overallSpeech());
+document.querySelectorAll('.overall-feedback button').forEach(button => {
+  button.onclick = () => {
+    document.querySelectorAll('.overall-feedback button').forEach(item => item.classList.toggle('selected', item === button));
+    toast('Your response is saved for this demo session.');
+  };
+});
