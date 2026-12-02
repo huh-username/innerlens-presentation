@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="enhancements.css?v=2">
 </head>
 <body>
-  <div class="device-frame" aria-label="InnerLens iPhone prototype">
+  <div class="device-frame" aria-label="InnerLens phone app demo">
   <div class="device-side-button side-left" aria-hidden="true"></div>
   <div class="device-side-button side-right" aria-hidden="true"></div>
   <div class="device-island" aria-hidden="true"></div>
@@ -49,7 +49,7 @@
     <section id="health" class="screen">
       <p class="eyebrow">03 / Optional context</p>
       <h1>Health context, <em>on your terms.</em></h1>
-      <p class="lead">A future iPhone app could ask for separate permission to read sleep and heart-rate samples. This demo uses labelled sample data.</p>
+      <p class="lead">In InnerLens, you can choose whether to connect Apple Health for added context. This demo uses labelled sample values.</p>
       <div class="health-card"><div class="health-icon">♡</div><div><strong>Apple Health connection</strong><p>Preview only · No HealthKit access</p></div><span class="badge">SAMPLE</span></div>
       <div class="choice-card"><label><input type="checkbox" id="show-health" checked><span><strong>Show sample Health context in my report</strong><small>Illustrative sleep and heart-rate values, never used to infer how you felt.</small></span></label></div>
       <button class="primary" id="health-next">Continue <span>→</span></button>
@@ -69,7 +69,7 @@
 
     <section id="report" class="screen">
       <p class="eyebrow">05 / Your first reflection</p>
-      <h1>Your day, <em>in focus.</em></h1>
+      <h1>Your entry, <em>in focus.</em></h1>
       <div class="report-playback"><button class="playback-button" id="play-report" type="button" aria-label="Play report"><span class="play-icon">▶</span><span class="play-label">Play report</span></button><span class="playback-hint">Listen to your reflection</span></div>
       <p class="lead" id="report-summary"></p>
       <div id="insight-list"></div>
@@ -98,6 +98,6 @@
   </main>
   <div class="device-home" aria-hidden="true"></div>
   </div>
-  <script src="app.js?v=2"></script><script src="mock.js?v=2"></script>
+  <script src="app.js?v=3"></script><script src="mock.js?v=2"></script>
 </body>
 </html>

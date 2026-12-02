@@ -91,7 +91,7 @@ async function playback(button, content) {
     if (request !== speechRequest) return;
     if (activeAudio) { activeAudio.pause(); activeAudio.src = ''; activeAudio = null; }
     if (activeAudioUrl) { URL.revokeObjectURL(activeAudioUrl); activeAudioUrl = null; }
-    toast('Using the Mac voice while Kokoro is unavailable.');
+    toast('Using this device’s voice for playback.');
     browserSpeech(button, content);
   }
 }
@@ -112,7 +112,7 @@ function showQuestion() {
   $('answer-text').value = answers[questionIndex];
   $('baseline-next').innerHTML = questionIndex === 2 ? 'Finish baseline <span>→</span>' : 'Continue <span>→</span>';
   $('recording-status').textContent = 'Ready to record';
-  $('answer-state').textContent = answers[questionIndex] ? 'Saved locally in this session' : '';
+  $('answer-state').textContent = answers[questionIndex] ? 'Saved for this demo session' : '';
 }
 function encodeWav(samples, sampleRate) {
   const size = samples.reduce((sum, chunk) => sum + chunk.length, 0);
@@ -157,13 +157,13 @@ async function stopRecording() {
 async function transcribeBlob(blob, kind) {
   const button = kind === 'baseline' ? $('record-answer') : $('record-session');
   const status = kind === 'baseline' ? $('recording-status') : $('session-status');
-  button.disabled = true; status.textContent = 'Transcribing locally…';
+  button.disabled = true; status.textContent = 'Preparing transcript…';
   try {
     const base64 = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result.split(',')[1]); reader.onerror = reject; reader.readAsDataURL(blob); });
     const result = await post('transcribe', {wav_base64:base64});
     if (kind === 'baseline') { $('answer-text').value = result.transcript; $('answer-state').textContent = 'Please check and edit'; }
     else { $('session-transcript').value = result.transcript; $('transcript-box').classList.remove('hidden'); $('analyse').classList.remove('hidden'); }
-    status.textContent = 'Transcription ready'; toast('Transcribed on this Mac. Please check the words.');
+    status.textContent = 'Transcription ready'; toast('Transcript ready. Please check the words.');
   } catch (error) { status.textContent = 'Transcription failed'; toast(error.message); }
   finally { button.disabled = false; }
 }
